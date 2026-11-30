@@ -29,7 +29,6 @@ public class FormLoaderController {
 	private ChapterService chapterService;
 	private CommentaryService commentaryService;
 	private ServerAnnouncementService serverAnnouncementService;
-	private VerseService verseService;
 	private UserService userService;
 	
 	public FormLoaderController (
@@ -44,7 +43,6 @@ public class FormLoaderController {
 		this.chapterService = chapterService;
 		this.commentaryService = commentaryService;
 		this.serverAnnouncementService = serverAnnouncementService;
-		this.verseService = verseService;
 		this.userService = userService;
 	}
 	
