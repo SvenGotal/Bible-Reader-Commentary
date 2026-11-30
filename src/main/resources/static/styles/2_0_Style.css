@@ -277,7 +277,9 @@ main{
 }
 
 .index-welcome-display{
-	margin: 5%;
+	align-self: center;
+	margin-right: auto;
+	margin-left: auto;
 }
 
 .verse-of-the-day-declaration{
