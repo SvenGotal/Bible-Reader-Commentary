@@ -725,7 +725,7 @@ main{
 	gap: 15px;
 }
 
-.user-homepage-main-info-wrapper > div{
+.user-homepage-main-info-wrapper > div:first-of-type{
 	display: flex;
 	flex-direction: row;
 	gap: 15px;
@@ -739,15 +739,25 @@ main{
 	gap: 15px;
 }
 
-.user-homepage-activity-info-wrapper > div{
+.user-homepage-activity-info-wrapper > div:first-of-type{
 	display: flex;
-	flex-direction: row;
+	flex-direction: column;
 	gap: 15px;
 }
 
 .user-homepage-info-password-change-wrapper{
 	display: flex;
 	flex-direction: column;
+}
+
+.password-change-input-row{
+	display: grid;
+	grid-template-rows: repeat(3, minmax(0, 1fr));
+	max-width: 30%;
+	gap: 15px;
+	align-items: center;
+	justify-content: left;
+	text-align: right;
 }
 
 .quill-editor-wrapper{

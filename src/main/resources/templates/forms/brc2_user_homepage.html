@@ -14,6 +14,9 @@
 	<main>
 		
 		<div class="user-homepage-main-info-wrapper">
+			<div>
+				<h2>Moji podaci:</h2>
+			</div>
 			<div class="user-homepage-info-dor">
 				<a>Korisnik registriran od: </a>
 				<a th:text="${currentlyLoggedUser.dateOfRegistration}"></a>
@@ -32,14 +35,17 @@
 					<h3>Promijeni lozinku</h3>
 				</div>
 				<div class="password-change-input-row">
-					<input id="user-homepage-old-password-input" class="login-user-info-boxes" type="password">
-					<input id="user-homepage-new1-password-input" class="login-user-info-boxes" type="password">
-					<input id="user-homepage-new2-password-input" class="login-user-info-boxes" type="password">
+					<div><a>Stara lozinka: </a><input id="user-homepage-old-password-input" class="login-user-info-boxes" type="password"></div>
+					<div><a>Nova lozinka:</a><input id="user-homepage-new1-password-input" class="login-user-info-boxes" type="password"></div>
+					<div><a>Ponovi: </a><input id="user-homepage-new2-password-input" class="login-user-info-boxes" type="password"></div>
 				</div>
 			</div>		
 		</div>
 		
 		<div class="user-homepage-activity-info-wrapper">
+			<div>
+				<h3>Moji komentari:</h3>
+			</div>
 			<div class="user-homepage-comment-count">
 				<a>Broj komentara: </a>
 				<a th:text="${userCommentCount}"></a>
