@@ -45,6 +45,8 @@ function fetchSelectedChapterVerses(e){
 	
 	const indexWelcomeDisplay = document.getElementById("index_welcome_display");
 	const bibleTextArea = document.getElementById("bible_text");
+	
+	const commentaryContainer = document.getElementById("commentary-container");
 
 	fetch("/public/fetchChapterVerses?chapterId="+chapterId)
 	.then( response => response.json())
@@ -67,6 +69,30 @@ function fetchSelectedChapterVerses(e){
 			verseParagraph.innerHTML = verse.number + ". " + verse.text;			
 			verseWrapper.append(verseParagraph);			
 			readingArea.append(verseWrapper);
+		});
+		
+	});
+	
+	fetch("/public/fetchPublicComments?chapterId=" +chapterId)
+	.then( response => response.json())
+	.then( data => {
+		
+		commentaryContainer.innerHTML = "";
+		
+		data.forEach(comment => {
+			
+			const commentWrapper = document.createElement("div");
+			const commentTitle = document.createElement("h3");
+			const commentBody = document.createElement("div");
+			
+			commentTitle.text = comment.subject;
+			commentBody.innerHTML = comment.text;
+			
+			commentWrapper.append(commentTitle);
+			commentWrapper.append(commentBody);
+			
+			commentaryContainer.append(commentWrapper);
+			
 		});
 		
 	});
