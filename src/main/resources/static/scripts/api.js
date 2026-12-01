@@ -47,6 +47,7 @@ function fetchSelectedChapterVerses(e){
 	const bibleTextArea = document.getElementById("bible_text");
 	
 	const commentaryContainer = document.getElementById("commentary-container");
+	const commentarySeparatorLine = document.getElementById("commentary_separator_line");
 
 	fetch("/public/fetchChapterVerses?chapterId="+chapterId)
 	.then( response => response.json())
@@ -77,18 +78,38 @@ function fetchSelectedChapterVerses(e){
 	.then( response => response.json())
 	.then( data => {
 		
+		if(data.length === 0){
+			commentarySeparatorLine.style.display = "none";
+			commentaryContainer.textContent ="Trenutno nema komentara na ovo poglavlje...";
+			return;
+		}
+		
 		commentaryContainer.innerHTML = "";
+		commentarySeparatorLine.style.display = "block";
 		
 		data.forEach(comment => {
 			
 			const commentWrapper = document.createElement("div");
-			const commentTitle = document.createElement("h3");
+			commentWrapper.classList.add("commentary-wrapper");
+			const commentTitleBar = document.createElement("div");
+			commentTitleBar.classList.add("commentary-title-bar");
+			commentTitleBar.dataset.targetId = comment.id;
+			commentTitleBar.addEventListener('click', function(event) {toggleAccordion(this)});
 			const commentBody = document.createElement("div");
+			commentBody.classList.add("commentary-text-body");
+			commentBody.id = comment.id;
 			
-			commentTitle.text = comment.subject;
+				const titleBarDate = document.createElement("div");
+				titleBarDate.innerHTML = comment.dateOfCreation;
+				const titleBarAuthor = document.createElement("div");
+				titleBarAuthor.innerHTML = comment.author;
+				const titleBarSubject = document.createElement("h3");
+				titleBarSubject.innerHTML = comment.subject;
+			
+			commentTitleBar.append(titleBarDate, titleBarAuthor, titleBarSubject);
 			commentBody.innerHTML = comment.text;
 			
-			commentWrapper.append(commentTitle);
+			commentWrapper.append(commentTitleBar);
 			commentWrapper.append(commentBody);
 			
 			commentaryContainer.append(commentWrapper);

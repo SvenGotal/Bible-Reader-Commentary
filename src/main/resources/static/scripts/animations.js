@@ -24,3 +24,19 @@ trigger.addEventListener("click", () => {
         }
     );
 });
+
+function toggleAccordion(element){
+
+	const accordionElement = document.getElementById(element.dataset.targetId);
+	const toggle = accordionElement.classList.toggle("is-open");
+	
+	if(toggle){
+		element.scrollIntoView({
+			behavior: "smooth",
+			block: "start"
+		});
+	}
+	else{
+		
+	}
+}

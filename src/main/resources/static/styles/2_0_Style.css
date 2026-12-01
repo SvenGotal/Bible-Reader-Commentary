@@ -290,7 +290,79 @@ main{
 
 .commentary-container{
 	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
 }
+
+.commentary-wrapper{
+	display: flex;
+	flex-direction: column;
+	max-width: 65%;
+	margin-top: 5px;
+	width: 100%;
+}
+
+.commentary-title-bar{
+	display: grid;
+	grid-template-columns: 10% 10% 80%;
+	justify-items: center;
+	align-items: center;
+	padding: 4px;
+	border-radius: 15px;
+	transition: width 0.4s ease-in-out;
+	background-color: var(--surface);
+}
+
+.commentary-title-bar:hover{
+	transition: all 0.3s ease-in-out;
+	background-color: var(--primary-soft);
+	cursor: pointer;
+}
+
+.commentary-text-body{
+
+	height: 0px;
+	border-left: 1px solid var(--accent);
+	border-right: 1px solid var(--accent);
+	margin: 10px;
+	padding-left: 2%;
+	padding-right: 2%;
+	overflow-x: auto;
+	max-width: 100%;
+	background-color: var(--reading);
+	transition: height 0.4s ease-in-out;
+}
+
+.commentary-text-body.is-open{
+	display: block;
+	height: 600px;
+
+	background-image:
+	    /* Prekriva sjenu kada se dođe do dna */
+	    linear-gradient(
+	        to bottom,
+	        transparent,
+	        var(--primary-soft) 70%
+	    ),
+
+	    /* Sjena pri dnu vidljivog područja */
+	    linear-gradient(
+	        to bottom,
+	        transparent,
+	        rgb(0 0 0 / 18%)
+	    );
+
+	background-position: bottom, bottom;
+	background-size: 100% 40px, 100% 16px;
+	background-repeat: no-repeat;
+	background-attachment: local, scroll;
+}
+
+#commentary_separator_line{
+	display: none;
+}
+
 
 .reading-area div{
 	break-inside: avoid;
@@ -736,6 +808,17 @@ main{
 	
 	.reading-area-wrapper{
 		flex-direction: column-reverse;
+	}
+	
+	.commentary-wrapper{
+		max-width: 100%;
+	}
+	
+	.commentary-title-bar{
+		grid-template-columns: 30% 20% 50%;
+		padding-left: 5px;
+		padding-right: 5px;
+		gap: 5px;
 	}
 	
 	.screen-flank-book-scroll{
