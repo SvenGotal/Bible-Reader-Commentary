@@ -221,9 +221,9 @@ main{
 }
 
 .go-to-top-button-wrapper{
-	display: none;
-	
+	display: none;	
 }
+
 
 .text-area-search-bar-layer{
 	display: flex;
@@ -764,7 +764,7 @@ main{
 	.book-scroll-options{
 		margin-top: 0px;
 		padding: 5px;
-		
+		grid-template-columns: repeat(1, 1fr);
 	}
 	
 	.book-chapter-holder{
@@ -822,6 +822,10 @@ main{
 		position: sticky;
 		top: 0;
 		z-index: 10;
+	}
+	
+	#go_to_top_button_upper{
+		display: none;
 	}
 	
 	.logout-user-button{

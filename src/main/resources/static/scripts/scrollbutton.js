@@ -9,13 +9,13 @@ function scrollFunction(){
 		var topbtn = document.getElementById('go_to_top_button');	
 		var topbtn2 = document.getElementById('go_to_top_button_upper');	
 				
-		if(document.body.scrollTop > 100 || document.documentElement.scrollTop > 100){
-			if(topbtn !== null) topbtn.style.display = "block";
-			topbtn2.style.display = "block";
+		if(document.body.scrollTop > 150 || document.documentElement.scrollTop > 150){
+			if(topbtn !== null) topbtn.style.display = "flex";
+			if(topbtn2 !== null & topbtn2.style.display === "none") topbtn2.style.display = "flex";
 		}
 		else{
 			if(topbtn !== null) topbtn.style.display = "none";
-			topbtn2.style.display = "none";
+			if(topbtn2 !== null) topbtn2.style.display = "none";
 		}
 	}
 	catch{
