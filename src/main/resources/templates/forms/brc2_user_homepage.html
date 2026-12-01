@@ -7,11 +7,46 @@
 	<script th:src="@{/scripts/redirection.js}" defer></script>
 </head>
 <body>
-	<header>
-		<div th:replace="~{fragments/BRC2_minimalist-header}"></div>								
+	<header> <!--/* Header fragent here */--> 
+		<div th:replace="~{fragments/BRC2_header :: BRC2_header}"></div>
 	</header>
 	
-	
+	<main>
+		
+		<div class="user-homepage-main-info-wrapper">
+			<div class="user-homepage-info-dor">
+				<a>Korisnik registriran od: </a>
+				<a th:text="${currentlyLoggedUser.dateOfRegistration}"></a>
+			</div>
+			<div class="user-homepage-info-email">
+				<a>e-pošta: </a>
+				<a th:text="${currentlyLoggedUser.email}"></a>
+			</div>
+			
+			<div class="user-homepage-info-username">
+				<a>Korisničko ime: </a>
+				<a th:text="${currentlyLoggedUser.username}"></a>
+			</div>	
+			<div class="user-homepage-info-password-change-wrapper">
+				<div class="password-change-title-row">
+					<h3>Promijeni lozinku</h3>
+				</div>
+				<div class="password-change-input-row">
+					<input id="user-homepage-old-password-input" class="login-user-info-boxes" type="password">
+					<input id="user-homepage-new1-password-input" class="login-user-info-boxes" type="password">
+					<input id="user-homepage-new2-password-input" class="login-user-info-boxes" type="password">
+				</div>
+			</div>		
+		</div>
+		
+		<div class="user-homepage-activity-info-wrapper">
+			<div class="user-homepage-comment-count">
+				<a>Broj komentara: </a>
+				<a th:text="${userCommentCount}"></a>
+			</div>
+		</div>
+		
+	</main>
 	
 	<footer> <!--/* Footer fragment here*/--> 
 		<div th:replace="~{fragments/BRC2_footer :: BRC2_footer}"></div>

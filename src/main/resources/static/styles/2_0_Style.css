@@ -2,6 +2,7 @@
 	--bg: #F5F5F5;
 	--surface: #FFFFFF;
 	--reading: #EDF1F4;
+	--button: #f3edf4;
 
 	--text: #292D32;
 	--text-muted: #626970;
@@ -38,17 +39,18 @@ main{
 	padding: 0.25em 0.60em;
 	
 	/* Button version 1.0 */
-    /*border-left: 1px solid;
+    border-left: 1px solid;
     border-right: 1px solid;
     border-top: none;
     border-bottom: none;
-	background-color: var(--bg);*/
+	background-color: var(--button);
+	
 	
 	/* Button version 2.0 */
-	border: 1px solid;
+	/*border: 1px solid;
 	border-radius: 25px;
     border-color: var(--primary);
-	background-color: var(--primary-soft);
+	background-color: var(--primary-soft);*/
 
 	
 	transition: all 0.5s ease-in-out;
@@ -68,7 +70,7 @@ main{
 .brc-button:hover{
 	background-color: var(--primary-hover);
 	color: white;
-	border-radius: 15px;
+	border-radius: 10px;
 }
 
 /* HAMBURGER */
@@ -289,6 +291,7 @@ main{
 }
 
 .commentary-container{
+	padding-top: 20px;
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -712,6 +715,39 @@ main{
 	z-index: 10;
 	max-width: 30%;
 	align-self: center;
+}
+
+.user-homepage-main-info-wrapper{
+	margin: 2%;
+	font-family: var(--font-sans);
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+}
+
+.user-homepage-main-info-wrapper > div{
+	display: flex;
+	flex-direction: row;
+	gap: 15px;
+}
+
+.user-homepage-activity-info-wrapper{
+	margin: 2%;
+	font-family: var(--font-sans);
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+}
+
+.user-homepage-activity-info-wrapper > div{
+	display: flex;
+	flex-direction: row;
+	gap: 15px;
+}
+
+.user-homepage-info-password-change-wrapper{
+	display: flex;
+	flex-direction: column;
 }
 
 .quill-editor-wrapper{

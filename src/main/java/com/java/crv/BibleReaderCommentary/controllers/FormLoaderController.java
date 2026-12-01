@@ -185,7 +185,9 @@ public class FormLoaderController {
 	 * User Homepage loader
 	 * */
 	@GetMapping("/private/myHomepage")
-	public String loadUserHomepage() {
+	public String loadUserHomepage(Model model, @ModelAttribute("currentlyLoggedUser") User currentlyLoggedUser) {
+		
+		model.addAttribute("userCommentCount", currentlyLoggedUser.getComments().size());
 		return "forms/brc2_user_homepage.html";
 	}
 	
