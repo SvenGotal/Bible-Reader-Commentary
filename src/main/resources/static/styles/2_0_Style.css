@@ -288,6 +288,10 @@ main{
 	align-items: center;
 }
 
+.commentary-container{
+	display: flex;
+}
+
 .reading-area div{
 	break-inside: avoid;
 }
