@@ -186,7 +186,7 @@ public class FormLoaderController {
 	 * */
 	@GetMapping("/private/myHomepage")
 	public String loadUserHomepage() {
-		return "forms/user_homepage.html";
+		return "forms/brc2_user_homepage.html";
 	}
 	
 	/**
