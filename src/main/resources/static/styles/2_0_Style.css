@@ -73,6 +73,10 @@ main{
 	border-radius: 10px;
 }
 
+.save-btn-floppy-img{
+	max-width: 30px;
+}
+
 /* HAMBURGER */
 .menu1 {
 
@@ -749,6 +753,14 @@ main{
 	gap: 15px;
 }
 
+.user-homepage-password-info-wrapper{
+	margin: 2%;
+	font-family: var(--font-sans);
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+}
+
 .user-homepage-info-password-change-wrapper{
 	display: flex;
 	flex-direction: column;
@@ -771,6 +783,9 @@ main{
 .password-change-error-info-row{
 	height: 0;
 	transition: height 0.6s ease-in-out;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
 .password-change-error-info-row.is-open{
