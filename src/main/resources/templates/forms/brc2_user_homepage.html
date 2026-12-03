@@ -25,33 +25,36 @@
 			<div class="user-homepage-info-email">
 				<a>e-pošta: </a>
 				<a th:text="${currentlyLoggedUser.email}"></a>
-			</div>
-			
+			</div>			
 			<div class="user-homepage-info-username">
 				<a>Korisničko ime: </a>
 				<a th:text="${currentlyLoggedUser.username}"></a>
-			</div>	
+			</div>														
+		</div>
+		
+		<div class="user-homepage-password-info-wrapper">
 			<div class="user-homepage-info-password-change-wrapper">
 				<div class="password-change-title-row">
 					<h3>Promijeni lozinku</h3>
 				</div>
-				<!--/*th:action="@{/private/myHomepage/changePassword}"*/-->
+				<!--/**/-->
+				<!--/*<img class="save-btn-floppy-img" th:src="@{/images/save-button-icon.svg}">*/-->
 				<div class="password-change-input-row">
-					<form class="password-change-input-row-form"  method="post">
+					<form class="password-change-input-row-form" th:action="@{/private/myHomepage/changePassword}" method="post">
 						<div><a>Stara lozinka: </a><input id="user_homepage_old_password_input" th:name="userOldPassword" class="login-user-info-boxes" type="password"></div>
 						<div><a>Nova lozinka:</a><input id="user_homepage_new1_password_input" th:name="userNewPassword" class="login-user-info-boxes" type="password"></div>
 						<div><a>Ponovi: </a><input id="user_homepage_new2_password_input" th:name="userNewPasswordRep" class="login-user-info-boxes" type="password"></div>
 						<div><input type="submit" class="brc-button" value="Unesi novu lozinku" onclick="userChangePassword()"></div>
-						<div class="password-change-error-info-row" id="password_change_error_info_row"></div>
+						<div class="password-change-error-info-row" id="password_change_error_info_row" th:text="${SuccMsg}"></div>
+						<div th:text="${SuccMsg}"></div>
 					</form>
-
 				</div>
-			</div>		
+			</div>	
 		</div>
 		
 		<div class="user-homepage-activity-info-wrapper">
 			<div>
-				<h3>Moji komentari:</h3>
+				<h2>Moji komentari:</h2>
 			</div>
 			<div class="user-homepage-comment-count">
 				<a>Broj komentara: </a>
