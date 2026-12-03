@@ -1,6 +1,7 @@
 package com.java.crv.BibleReaderCommentary.controllers;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.java.crv.BibleReaderCommentary.configuration.UserDetailsBRC;
 import com.java.crv.BibleReaderCommentary.domain.User;
 import com.java.crv.BibleReaderCommentary.services.CommentaryService;
 import com.java.crv.BibleReaderCommentary.services.UserService;
@@ -65,11 +67,23 @@ public class UserController {
 	}
 	
 	@Transactional
-	@PostMapping("/private/changeUserPassword")
-	public String privateChangeUserPassword(@RequestParam Long userId, @RequestParam String newPassword) {
+	@PostMapping("/private/myHomepage/changePassword")
+	public String privateChangeUserPassword(
+			@AuthenticationPrincipal UserDetailsBRC user, 
+			@Validated @ModelAttribute("userNewPassword") String userNewPassword,
+			BindingResult bindResult,
+			Model model
+			
+	){
+		
+		if(bindResult.hasErrors()) {
+			model.addAttribute("ErrorMsg", "Password input error...");
+			return "redirect:/errorView";
+		}
 		
 		
-		userService.updatePasswordByUserID(userId, newPassword);
+		userService.updatePasswordByUserID(user.getId(), userNewPassword);
+		model.addAttribute("SuccMsg", "Lozinka je uspješno promijenjena...");
 		return "redirect:/private/myHomepage";
 	}
 	
