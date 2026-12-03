@@ -145,13 +145,37 @@ function userChangePassword(){
 	const userNewPasswordRepElement = document.getElementById("user_homepage_new2_password_input");
 	const passwordChangeErrorInfoElement = document.getElementById("password_change_error_info_row");
 	
-	passwordChangeErrorInfoElement.text = "";
+	const oldPassword = userOldPasswordElement.value;
+	const newPassword = userNewPasswordElement.value;
+	const newPasswordR = userNewPasswordRepElement.value;
 	
-	if(userOldPasswordElement.value === ""){
+	passwordChangeErrorInfoElement.innerHTML = "";
+	
+	if(oldPassword === ""){
 		event.preventDefault();
 		passwordChangeErrorInfoElement.classList.add("is-open");
-		passwordChangeErrorInfoElement.text = "Potrebno je upisati staru lozinku...";
+		passwordChangeErrorInfoElement.innerHTML += "Potrebno je upisati staru lozinku...\n";
 		return;
+	}
+	
+	if(newPassword === "" || newPasswordR === ""){
+		event.preventDefault();
+		passwordChangeErrorInfoElement.classList.add("is-open");
+		passwordChangeErrorInfoElement.innerHTML += "Potrebno je unijeti novu lozinku...\n";
+		return;
+				
+	}
+	
+	if(newPassword !== newPasswordR){
+		event.preventDefault();
+		passwordChangeErrorInfoElement.classList.add("is-open");
+		passwordChangeErrorInfoElement.innerHTML += "Nova lozinka se ne podudara...\n";
+	}
+	
+	if (newPassword.length < 6){
+		event.preventDefault();
+		passwordChangeErrorInfoElement.classList.add("is-open");
+		passwordChangeErrorInfoElement.innerHTML += "Unesite lozinku sa minimalno 6 znakova...\n";
 	}
 	
 }
