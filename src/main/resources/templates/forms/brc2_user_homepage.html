@@ -12,9 +12,9 @@
 		<div th:replace="~{fragments/BRC2_header :: BRC2_header}"></div>
 	</header>
 	
-	<main>
+	<main class="user-homepage-main">
 		
-		<div class="user-homepage-main-info-wrapper">
+		<div class="user-homepage-main-info-wrapper info-wrapper">
 			<div>
 				<h2>Moji podaci:</h2>
 			</div>
@@ -29,13 +29,16 @@
 			<div class="user-homepage-info-username">
 				<a>Korisničko ime: </a>
 				<a th:text="${currentlyLoggedUser.username}"></a>
-			</div>														
+			</div>
+			<div class="user-homepage-info-admin">
+				<a>Za promjenu obratiti se administratoru: sven.gotal@proton.me</a>
+			</div>													
 		</div>
 		
-		<div class="user-homepage-password-info-wrapper">
+		<div class="user-homepage-password-info-wrapper info-wrapper">
 			<div class="user-homepage-info-password-change-wrapper">
 				<div class="password-change-title-row">
-					<h3>Promijeni lozinku</h3>
+					<h2>Promijeni lozinku:</h2>
 				</div>
 				<!--/**/-->
 				<!--/*<img class="save-btn-floppy-img" th:src="@{/images/save-button-icon.svg}">*/-->
@@ -44,15 +47,17 @@
 						<div><a>Stara lozinka: </a><input id="user_homepage_old_password_input" th:name="userOldPassword" class="login-user-info-boxes" type="password"></div>
 						<div><a>Nova lozinka:</a><input id="user_homepage_new1_password_input" th:name="userNewPassword" class="login-user-info-boxes" type="password"></div>
 						<div><a>Ponovi: </a><input id="user_homepage_new2_password_input" th:name="userNewPasswordRep" class="login-user-info-boxes" type="password"></div>
-						<div><input type="submit" class="brc-button" value="Unesi novu lozinku" onclick="userChangePassword()"></div>
-						<div class="password-change-error-info-row" id="password_change_error_info_row" th:text="${SuccMsg}"></div>
-						<div th:text="${SuccMsg}"></div>
+						<div><input type="submit" class="brc-button" value="Unesi novu lozinku" onclick="userChangePassword()"></div>						
 					</form>
+					<div class="user-homepage-messages-div">
+						<div class="password-change-error-info-row" id="password_change_error_info_row"></div>
+						<div class="password-change-error-info-row"><a th:text="${SuccMsg}"></a></div>
+					</div>
 				</div>
 			</div>	
 		</div>
 		
-		<div class="user-homepage-activity-info-wrapper">
+		<div class="user-homepage-activity-info-wrapper info-wrapper">
 			<div>
 				<h2>Moji komentari:</h2>
 			</div>
@@ -61,6 +66,10 @@
 				<a th:text="${userCommentCount}"></a>
 			</div>
 		</div>
+		
+		<!--/*<div class="info-wrapper"><h2>Moji kontakti:</h2><p>coming soon...</p></div>
+		<div class="info-wrapper"><h2>Moje nedavne poruke:</h2><p>coming soon...</p></div>
+		<div class="info-wrapper"><h2>Moj</h2></div>*/-->
 		
 	</main>
 	

@@ -84,7 +84,7 @@ public class UserController {
 		
 		userService.updatePasswordByUserID(user.getId(), userNewPassword);
 		model.addAttribute("SuccMsg", "Lozinka je uspješno promijenjena...");
-		return "redirect:/private/myHomepage";
+		return "forms/brc2_user_homepage";
 	}
 	
 	
