@@ -1,9 +1,11 @@
 package com.java.crv.BibleReaderCommentary.configuration;
 
+import java.util.List;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -25,7 +27,7 @@ public class UserDetailsServiceImpl implements UserDetailsService{
 	}
 	
 	@Override
-	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+	public UserDetailsBRC loadUserByUsername(String username) throws UsernameNotFoundException {
 			/* loadUserByUsername is a custom implementation for the default Spring Boot login
 			 * form. Without it, users logging in will be impossible. Custom implementation is
 			 * required because of the specificity of the UserRepository connected to User model */
@@ -33,11 +35,15 @@ public class UserDetailsServiceImpl implements UserDetailsService{
 			if (user == null) {
 				throw new UsernameNotFoundException("User: " + username + " not found...");
 			}
-			return org.springframework.security.core.userdetails.User.builder()
-					.username(user.getUsername())
-					.password(user.getPassword())
-					.roles(user.getRole().name())
-					.build();
+			return new UserDetailsBRC(
+					user.getId(),
+					user.getUsername(),
+					user.getPassword(),
+					List.of(new SimpleGrantedAuthority(user.getRole().name()))
+					);
+					
+					
+					
 	}	
 	
 	/**secConfig is a SecurityFilterChain for configuring security over the entire app.*/
