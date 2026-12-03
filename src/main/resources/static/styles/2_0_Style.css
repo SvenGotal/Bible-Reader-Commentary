@@ -717,6 +717,10 @@ main{
 	align-self: center;
 }
 
+.comment-subject-and-published-wrapper{
+	font-family: var(--font-sans);
+}
+
 .user-homepage-main-info-wrapper{
 	margin: 2%;
 	font-family: var(--font-sans);
@@ -751,13 +755,29 @@ main{
 }
 
 .password-change-input-row{
-	display: grid;
-	grid-template-rows: repeat(3, minmax(0, 1fr));
-	max-width: 30%;
-	gap: 15px;
+	display: flex;
 	align-items: center;
 	justify-content: left;
 	text-align: right;
+}
+
+.password-change-input-row-form{
+	display: grid;
+	grid-template-rows: repeat(3, minmax(0, 1fr));
+	max-width: 30%;
+	gap: 25px;
+}
+
+.password-change-error-info-row{
+	height: 0;
+	transition: height 0.6s ease-in-out;
+}
+
+.password-change-error-info-row.is-open{
+	height: 30px;
+	background-color: var(--surface);
+	transition: height 0.6s ease-in-out;
+	border-radius: 10px;
 }
 
 .quill-editor-wrapper{

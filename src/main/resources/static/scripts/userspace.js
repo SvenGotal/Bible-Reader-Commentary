@@ -138,7 +138,23 @@ function closeAllOpenAccordionElements(){
 	commentEditorDiv.style.display = "none";
 }
 
-
+function userChangePassword(){
+	
+	const userOldPasswordElement = document.getElementById("user_homepage_old_password_input");
+	const userNewPasswordElement = document.getElementById("user_homepage_new1_password_input");
+	const userNewPasswordRepElement = document.getElementById("user_homepage_new2_password_input");
+	const passwordChangeErrorInfoElement = document.getElementById("password_change_error_info_row");
+	
+	passwordChangeErrorInfoElement.text = "";
+	
+	if(userOldPasswordElement.value === ""){
+		event.preventDefault();
+		passwordChangeErrorInfoElement.classList.add("is-open");
+		passwordChangeErrorInfoElement.text = "Potrebno je upisati staru lozinku...";
+		return;
+	}
+	
+}
 
 
 

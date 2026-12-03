@@ -5,6 +5,7 @@
 	<link rel="stylesheet" type="text/css"th:href="@{/styles/2_0_Style.css}"/>
 	<link rel="icon" type="image/x-icon" th:href="@{/images/under_construction.svg}">
 	<script th:src="@{/scripts/redirection.js}" defer></script>
+	<script th:src="@{/scripts/userspace.js}" defer></script>
 </head>
 <body>
 	<header> <!--/* Header fragent here */--> 
@@ -34,10 +35,16 @@
 				<div class="password-change-title-row">
 					<h3>Promijeni lozinku</h3>
 				</div>
+				<!--/*th:action="@{/private/myHomepage/changePassword}"*/-->
 				<div class="password-change-input-row">
-					<div><a>Stara lozinka: </a><input id="user-homepage-old-password-input" class="login-user-info-boxes" type="password"></div>
-					<div><a>Nova lozinka:</a><input id="user-homepage-new1-password-input" class="login-user-info-boxes" type="password"></div>
-					<div><a>Ponovi: </a><input id="user-homepage-new2-password-input" class="login-user-info-boxes" type="password"></div>
+					<form class="password-change-input-row-form"  method="post">
+						<div><a>Stara lozinka: </a><input id="user_homepage_old_password_input" th:name="userOldPassword" class="login-user-info-boxes" type="password"></div>
+						<div><a>Nova lozinka:</a><input id="user_homepage_new1_password_input" th:name="userNewPassword" class="login-user-info-boxes" type="password"></div>
+						<div><a>Ponovi: </a><input id="user_homepage_new2_password_input" th:name="userNewPasswordRep" class="login-user-info-boxes" type="password"></div>
+						<div><input type="submit" class="brc-button" value="Unesi novu lozinku" onclick="userChangePassword()"></div>
+						<div class="password-change-error-info-row" id="password_change_error_info_row"></div>
+					</form>
+
 				</div>
 			</div>		
 		</div>
