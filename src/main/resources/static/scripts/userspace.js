@@ -99,6 +99,13 @@ function submitEditedComment(){
 		}
 }
 
+function cancelEditingComment(){
+	
+	event.preventDefault();
+	const editingElement = document.getElementById("comment_edit_div");
+	editingElement.style.display = "none";
+}
+
 
 function commentMakePrivateOrPublic(publishedBoolean){
 	

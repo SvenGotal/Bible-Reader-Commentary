@@ -39,11 +39,11 @@ main{
 	padding: 0.25em 0.60em;
 	
 	/* Button version 1.0 */
-    border-left: 1px solid;
-    border-right: 1px solid;
+    border-left: 1px solid var(--accent);
+    border-right: 1px solid var(--accent);
     border-top: none;
     border-bottom: none;
-	background-color: var(--button);
+	background-color: var(--surface);
 	
 	
 	/* Button version 2.0 */
@@ -73,8 +73,24 @@ main{
 	border-radius: 10px;
 }
 
-.save-btn-floppy-img{
+.floppy-save-button{
+	max-width: 40px;
+}
+
+.brc-img-button{
 	max-width: 30px;
+}
+
+.brc-img-button:hover{
+	cursor: pointer;
+	transition: all 0.4s ease-in-out;
+	background-color: var(--surface);
+	border-radius: 2px;
+}
+
+.brc-no-default-button{
+	border: none;
+	background-color: var(--bg);
 }
 
 /* HAMBURGER */
@@ -632,18 +648,20 @@ main{
 	display: flex;
 	align-items: center;
 	justify-content: center;
-
+	
 	max-width: 100%;
 }
 
 .user-comments-subject-row{
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+	/*grid-template-columns: repeat(4, minmax(0, 1fr));*/
+	grid-template-columns: 10% 40% 40% 10%;
 	font-family: var(--font-sans);	
 	align-items: center;
 	border-radius: 15px;
 	transition: width 0.4s ease-in-out;
 	background-color: var(--surface);
+	max-height: auto;
 
 	/*justify-items: center;*/
 }
@@ -651,7 +669,7 @@ main{
 .user-comments-subject-row > div{
 	border-left: 1px solid var(--accent);
 	text-align: center;
-	padding: 10px;
+	height: 100%;
 	margin-left: 15px;
 }
 
@@ -736,6 +754,7 @@ main{
 	grid-template-rows: repeat(3, minmax(0, 1fr));
 	align-items: center;
 	justify-content: center;
+	max-width: 100%;
 }
 
 .info-wrapper{
@@ -1015,6 +1034,31 @@ main{
 		margin-top: 10px;
 		margin-bottom: 10px;
 
+	}
+	
+	.user-comments-comment-body{
+		max-width: 100%;
+		
+	}
+	
+	.user-comments-subject-row{
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		font-size: 0.95em;
+	}
+	
+	.user-comments-subject-row div{
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border: none;
+	}
+	
+	.mobile-hidden{
+		display: none;
+	}
+	
+	.info-wrapper{
+		font-size: 0.8em;
 	}
 	
 	.go-to-top-button-mobile-hidden{

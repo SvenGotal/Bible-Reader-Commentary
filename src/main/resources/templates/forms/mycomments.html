@@ -67,19 +67,19 @@
 					<div class="user-comments-comment-body" th:each="comment : ${comments}"  th:attr="id=${'commentary_' + comment.id}" >
 						<div class="user-comments-subject-row" th:data-target-id="${comment.id}" onclick="toggleAccordionViaHeader(this)">
 							<div>
-								<label>Datum:</label>
+								<label class="mobile-hidden">Datum:</label>
 								<div th:id="${'timestamp_' + comment.id}" th:text="${#temporals.format(comment.dateOfCreation, 'dd.MM.yyyy.')}"></div>
 							</div>
 							<div>
-								<label>Naslov:</label>
+								<label class="mobile-hidden">Naslov:</label>
 								<div th:id="${'subject_' + comment.id}" th:text="${comment.subject}"></div>
 							</div>
 							<div>
-								<label>Knjiga i Poglavlje</label>					
+								<label class="mobile-hidden">Knjiga i Poglavlje:</label>					
 								<div th:id="${'book_chapter_' + comment.id}" th:text="${comment.chapter.book.name + ' ' + comment.chapter.number}"></div>
 							</div>
 							<div>
-								<label>Vidljivost:</label>
+								<label class="mobile-hidden">Vidljivost:</label>
 								<div th:id="${'published_' + comment.id}" th:data-is-published="${comment.published}" th:if="${comment.published}">Javno</div>							
 								<div th:id="${'published_' + comment.id}" th:data-is-published="${comment.published}" th:unless="${comment.published}">Privatno</div>
 							</div>							
@@ -87,7 +87,7 @@
 							<div class="user-comments-comment-row" th:attr="id=${comment.id}">
 								<div th:id="${'text_' + comment.id}" th:utext="${comment.text}"></div>	
 								<div class="user-comments-option-buttons-row" id="myComments_delete_button_row">
-								<div class="delete-comment-button-wrapper">
+								<div class="delete-comment-button-wrapper mobile-hidden">
 									<form th:action="@{/private/myComments/deleteComment}" method="post" th:id="${'commentDeleteForm_' + comment.id}" >
 										<input type="hidden" th:name="commentId" th:value="${comment.id}" id="commentEditingIdHolder"/>									
 										<button class="brc-button" th:id="${comment.id}" onclick="deleteComment(this)">Delete</button>
@@ -96,7 +96,7 @@
 								<div class="share-comment-button-wrapper">
 									<button class="brc-button" th:data-comment-id="${comment.id}" onclick="shareThisComment(this)">Share</button>
 								</div>
-								<div class="edit-comment-button-wrapper"> 
+								<div class="edit-comment-button-wrapper mobile-hidden"> 
 									<button class="brc-button" 
 											th:data-comment-id="${comment.id}" 
 											th:data-comment-subject="${comment.subject}"
@@ -116,9 +116,9 @@
 								<tbody >
 									<tr class="myComments-subject-row">
 										<td><label>Naslov: </label></td>
-										<td class="comment-edit-subject-grid"><input th:field="*{subject}" type="text" class="comment-edit-subject-grid" id="comment_subject_content"/></td>
+										<td class="login-user-info-boxes"><input th:field="*{subject}" type="text" class="comment-edit-subject-grid" id="comment_subject_content"/></td>
 										<td><label>Javni komentar: </label></td>
-										<td class="comment-edit-checkbox-grid"><input th:field="*{published}" type="checkbox" id="comment_published_content" /></td>
+										<td><input th:field="*{published}" type="checkbox" id="comment_published_content" /></td>
 									</tr>
 								</tbody>
 							</table>
@@ -135,7 +135,8 @@
 								<tbody>
 									<tr class="myComments-subject-row">
 										<td></td>
-										<td class="no-background-color"><button class="options-button" type="submit" onclick="submitEditedComment()">Save</button></td>
+										<td class="no-background-color"><button class="brc-no-default-button" type="submit" onclick="submitEditedComment()"><img class="brc-img-button" th:src="@{/images/save-button-icon.svg}"></button></td>
+										<td class="no-background-color"><img onclick="cancelEditingComment()" class="brc-img-button" th:src="@{/images/cancel-button.svg}"></td>
 									</tr>
 								</tbody>
 							</table>
