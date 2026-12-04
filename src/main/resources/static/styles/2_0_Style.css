@@ -625,6 +625,7 @@ main{
 	display: flex;
 	flex-direction: column;
 	margin: 15px;
+	max-width: 70%;
 }
 
 .user-comments-comment-container{
@@ -640,6 +641,9 @@ main{
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	font-family: var(--font-sans);	
 	align-items: center;
+	border-radius: 15px;
+	transition: width 0.4s ease-in-out;
+	background-color: var(--surface);
 
 	/*justify-items: center;*/
 }
@@ -648,6 +652,7 @@ main{
 	border-left: 1px solid var(--accent);
 	text-align: center;
 	padding: 10px;
+	margin-left: 15px;
 }
 
 .user-comments-subject-row:hover{
