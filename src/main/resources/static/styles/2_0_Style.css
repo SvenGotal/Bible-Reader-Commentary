@@ -385,6 +385,7 @@ input:checked ~ .slider:before {
 	border-radius: 15px;
 	transition: width 0.4s ease-in-out;
 	background-color: var(--surface);
+	scroll-margin-top: 80px;
 }
 
 .commentary-title-bar:hover{
@@ -409,7 +410,7 @@ input:checked ~ .slider:before {
 
 .commentary-text-body.is-open{
 	display: block;
-	height: 600px;
+	height: 300px;
 
 	background-image:
 	    /* Prekriva sjenu kada se dođe do dna */
@@ -488,6 +489,14 @@ input:checked ~ .slider:before {
 .book-scroll-only-commented-option{
 	display: flex;
 	flex-direction: row;
+	padding: 10px;
+	align-items: center;
+	justify-content: center;
+}
+
+.commented-option-label{
+	font-family: var(--font-sans);
+	margin: 10px;
 }
 
 .mobile-upper-book-scroll{

@@ -31,12 +31,9 @@ function toggleAccordion(element){
 	const toggle = accordionElement.classList.toggle("is-open");
 	
 	if(toggle){
-		element.scrollIntoView({
-			behavior: "smooth",
-			block: "start"
-		});
-	}
-	else{
-		
+	  const scrollToTop = () =>
+	    element.scrollIntoView({ behavior: "smooth", block: "start" });
+
+	  accordionElement.addEventListener("transitionend", scrollToTop, { once: true });
 	}
 }
