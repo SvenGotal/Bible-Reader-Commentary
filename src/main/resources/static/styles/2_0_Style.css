@@ -85,6 +85,42 @@ input:checked ~ .slider:before {
   border-radius: 50%;
 }
 
+.toast-message{
+	display: none;
+	position: fixed;
+	/*bottom: 23%;*/
+	padding: 5px;
+
+	z-index: 9999;
+	font-size: 120%;
+	border: none;
+	outline: none;
+	background-color: grey;
+	color: white;
+	width: auto;
+	height: auto;
+	text-align: center;
+	border-radius: 10%;
+}
+
+.toast-message-show{
+	animation: toast-fade 4s forwards;
+}
+@keyframes toast-fade {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 .brc-button{
 	padding: 0.25em 0.60em;
 	
@@ -927,6 +963,51 @@ input:checked ~ .slider:before {
 	background-color: var(--surface);
 	transition: height 0.6s ease-in-out;
 	border-radius: 10px;
+}
+
+.shared-comment-body{
+	display:flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	margin: 20px;
+}
+
+.shared-comment-title{
+	font-family: var(--font-serif);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 10px;
+	background-color: var(--surface);
+	padding: 15px;
+	border-radius: 10px;
+	width: 70%;
+}
+
+.shared-comment-text{
+	font-family: var(--font-serif);
+	background-color: var(--reading);
+	max-width: 70%;
+	padding: 10px;
+	border-radius: 10px;
+}
+
+.shared-comment-author{
+	margin: 10px;
+	background-color: var(--surface);
+	padding: 15px;
+	border-radius: 10px;
+	width: 70%;
+	font-family: var(--font-sans);
+}
+
+.shared-comment-options-wrapper{
+	display: flex;
+	flex-direction: row;
+	margin: 15px;
+	align-items: center;
+	justify-content: center;
 }
 
 .quill-editor-wrapper{
