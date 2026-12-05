@@ -1,16 +1,71 @@
 
+function fetchCommentedBooks(){
+	
+	const selectOnlyCommentedBooksElement = document.getElementById('filter_only_commented');
+	const booleanParameter = selectOnlyCommentedBooksElement.checked ? true : false;
+	
+	const bookListHolderElement = document.getElementById("book_scroll_menu_div");
+	const chapterListHolderElement = document.getElementById("book_chapter_holder");
+	
+	if(booleanParameter){
+		
+		try{
+			fetch("/public/fetchCommentedBooks")
+			.then(response => response.json())
+			.then(data => {
+				
+				bookListHolderElement.innerHTML = "";
+				chapterListHolderElement.innerHTML = "";
+				
+				data.forEach(book => {
+					const bookDiv = document.createElement("div");
+					bookDiv.textContent = book.name;
+					bookDiv.dataset.bookId = book.id;
+					bookDiv.classList.add("book-holder-box");
+					bookDiv.addEventListener("click", () => fetchSelectedBookChapters(bookDiv));
+					bookListHolderElement.appendChild(bookDiv);
+				});
+			});
+		}
+		catch{}
+	}
+	else{
+		try{
+			fetch("/public/fetchAllBooks")
+			.then(response => response.json())
+			.then(data => {
+				
+				bookListHolderElement.innerHTML = "";
+				chapterListHolderElement.innerHTML = "";
+
+				data.forEach(book => {
+					const bookDiv = document.createElement("div");
+					bookDiv.textContent = book.name;
+					bookDiv.dataset.bookId = book.id;
+					bookDiv.classList.add("book-holder-box");
+					bookDiv.addEventListener("click", () => fetchSelectedBookChapters(bookDiv));
+					bookListHolderElement.appendChild(bookDiv);
+				});
+				
+			});
+		}
+		catch{}
+	}
+		
+}
+
 function fetchSelectedBookChapters(e){
 	
 	const chapterHolder = document.getElementById("book_chapter_holder");
 	const bookId = e.dataset.bookId;
 	const title = document.getElementById("book_and_chapter_title");
 	
-	//TODO: this is only a stub for filtering contents based on commented chapter or not commented
-	const selectOnlyCommentedChaptersCheckbox = false;
+	const selectOnlyCommentedBooksElement = document.getElementById('filter_only_commented');
+	const booleanParameter = selectOnlyCommentedBooksElement.checked ? true : false;
 
 	try{
 		
-		fetch('public/fetchChapters?bookId='+bookId+'&filterCommented='+selectOnlyCommentedChaptersCheckbox)
+		fetch('public/fetchChapters?bookId='+bookId+'&filterCommented='+booleanParameter)
 		.then(response => response.json())
 		.then(data => {
 			
