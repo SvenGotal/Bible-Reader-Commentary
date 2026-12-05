@@ -112,16 +112,20 @@
 				<div class="user-comment-comment-editing-div" id="comment_edit_div">
 					<form method="post" id="formEdit" th:action="@{/private/myCommentsEdit}" th:object="${comment}">
 						<div class="comment-subject-and-published-wrapper">
-							<table class="myComments-comments-table">
-								<tbody >
-									<tr class="myComments-subject-row">
-										<td><label>Naslov: </label></td>
-										<td class="login-user-info-boxes"><input th:field="*{subject}" type="text" class="comment-edit-subject-grid" id="comment_subject_content"/></td>
-										<td><label>Javni komentar: </label></td>
-										<td><input th:field="*{published}" type="checkbox" id="comment_published_content" /></td>
-									</tr>
-								</tbody>
-							</table>
+							<div class="comment-subject-cell">
+								<label>Naslov: </label>
+								<input th:field="*{subject}" type="text" class="login-user-info-boxes" id="comment_subject_content"/>
+							</div>
+							<div>
+								<label>Javni komentar: </label>
+								<div class="slide-button">
+									<label class="slide-button-switch" for="comment_published_content">
+										<input th:field="*{published}" type="checkbox" id="comment_published_content" />
+										<div class="slider round"></div>
+									</label>
+								</div>	
+								<!--/*<input th:field="*{published}" type="checkbox" id="comment_published_content" /> */-->
+							</div>							
 						</div>
 						<div class="quill-editor-wrapper">
 							<!-- Hidden input to store the actual HTML to submit -->

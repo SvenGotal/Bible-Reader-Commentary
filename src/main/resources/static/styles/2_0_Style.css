@@ -35,6 +35,56 @@ main{
 	padding-right: 2%;
 }
 
+/* Slider Button */
+.slide-button-switch {
+  display: inline-block;
+  height: 24px;
+  position: relative;
+  width: 40px;
+}
+
+.slide-button-switch input {
+  display:none;
+}
+
+.slider {
+  background-color: var(--primary-soft);
+  bottom: 0;
+  cursor: pointer;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+  transition: .4s;
+}
+
+.slider:before {
+  background-color: #fff;
+  bottom: 4px;
+  content: "";
+  height: 16px;
+  left: 4px;
+  position: absolute;
+  transition: .4s;
+  width: 16px;
+}
+
+input:checked ~ .slider {
+  background-color: var(--primary);
+}
+
+input:checked ~ .slider:before {
+  transform: translateX(16px);
+}
+
+.slider.round {
+  border-radius: 24px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
 .brc-button{
 	padding: 0.25em 0.60em;
 	
@@ -745,7 +795,20 @@ main{
 }
 
 .comment-subject-and-published-wrapper{
+	display: grid;
+	width: 100%;
+	grid-template-columns: 70% 30%;/*repeat(2, minmax(0, 1fr));*/
 	font-family: var(--font-sans);
+	gap: 15px;
+}
+
+.comment-subject-cell{
+	width: 100%;
+}
+
+.comment-subject-cell input{
+	field-sizing: content;
+	resize: none;
 }
 
 .user-homepage-main{
