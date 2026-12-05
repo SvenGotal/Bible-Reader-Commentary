@@ -12,8 +12,7 @@
 	<meta name="viewport"content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<meta content="text/html; charset=UTF-8; X-Content-Type-Options=nosniff"http-equiv="Content-Type"/>
 	<link rel="icon" type="image/x-icon" th:href="@{/images/logoico.png}">
-	<link rel="stylesheet" type="text/css"th:href="@{/styles/mainStyle.css}"/>
-	<link rel="stylesheet" type="text/css" th:href="@{/styles/index.css}" />
+	<link rel="stylesheet" type="text/css"th:href="@{/styles/2_0_Style.css}"/>
 	<link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 	<script th:src="@{/scripts/ajax_script.js}"></script>
 	<script th:src="@{/scripts/javascript.js}"></script>
@@ -32,18 +31,9 @@
 		<!--/*======================================================= Header =======================================================*/-->
 		<div class="header-area">
 			<div class="header-row">							
-				<div th:replace="~{fragments/BRC-Logo :: BRC-Logo}">
+				<div th:replace="~{fragments/BRC2_header :: BRC2_header}">
 						<!--/* BRC logo here /fragments/BRC-Logo.html */-->
 				</div>				
-				<div class="header-row-dashboard">
-					<div th:replace="~{fragments/BRC-User-Icon}">
-						<!--/* User icon and username here /fragments/BRC-User-Icon.html */-->
-					</div>
-				
-					<div th:replace="~{fragments/BRC-Hamburger-Options :: BRC-Hamburger-Options}">
-						<!--/*======================================================= Hamburger menu =======================================================*/-->
-					</div>
-				</div>
 			</div>
 		</div>
 		
@@ -60,7 +50,7 @@
 		
 	</div>
 	<!--/*======================================================= Footer =======================================================*/-->
-	<div th:replace="~{fragments/BRC-Footer.html :: BRC-Footer}">
+	<div th:replace="~{fragments/BRC2_footer.html :: BRC2_footer}">
 		<!--/* Footer fragment */-->
 	</div>
 	<div  th:if="${announcements}" class="announcement-wrapper">
