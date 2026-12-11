@@ -15,6 +15,7 @@ import com.java.crv.BibleReaderCommentary.domain.Chapter;
 import com.java.crv.BibleReaderCommentary.domain.Commentary;
 import com.java.crv.BibleReaderCommentary.domain.User;
 import com.java.crv.BibleReaderCommentary.domain.UserRoles;
+import com.java.crv.BibleReaderCommentary.domain.Verse;
 import com.java.crv.BibleReaderCommentary.services.BookService;
 import com.java.crv.BibleReaderCommentary.services.ChapterService;
 import com.java.crv.BibleReaderCommentary.services.CommentaryService;
@@ -29,6 +30,7 @@ public class FormLoaderController {
 	private ChapterService chapterService;
 	private CommentaryService commentaryService;
 	private ServerAnnouncementService serverAnnouncementService;
+	private VerseService verseService;
 	private UserService userService;
 	
 	public FormLoaderController (
@@ -43,6 +45,7 @@ public class FormLoaderController {
 		this.chapterService = chapterService;
 		this.commentaryService = commentaryService;
 		this.serverAnnouncementService = serverAnnouncementService;
+		this.verseService = verseService;
 		this.userService = userService;
 	}
 	
@@ -122,16 +125,18 @@ public class FormLoaderController {
 	@GetMapping("/private/submitComment")
 	public String getCommentForm
 	(	Model model, 
-		@RequestParam(name="bookId", defaultValue="1") Long bookId,
-		@RequestParam(name="chapterId", defaultValue="1") Long chapterId) 
+		@RequestParam(name="bookId", defaultValue="0") Long bookId,
+		@RequestParam(name="chapterId", defaultValue="0") Long chapterId) 
 	{
 		
 		if(bookId != 0 && chapterId != 0) {
 			Chapter defaultChapter = chapterService.getChapterById(chapterId);
 			Book defaultBook = bookService.getBookById(bookId);
+			List<Verse> defaultVerses = verseService.getAllChapterVerses(chapterId);
 			
 			model.addAttribute("defaultBook", defaultBook);
 			model.addAttribute("defaultChapter", defaultChapter);
+			model.addAttribute("defaultVerses", defaultVerses);
 			
 		}
 		

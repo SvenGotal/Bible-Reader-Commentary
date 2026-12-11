@@ -245,3 +245,135 @@ function searchVersesThatMatch(element){
 	
 }
 
+
+
+function updateCommentCreationChapters(){
+	var selectedBookId = document.getElementById('bookSelection').value;
+
+	// Perform an Ajax request to fetch chapters for the selected book
+	fetch('/submitComment/fetchChapters?bookId=' + selectedBookId)
+		.then(response => response.json())
+		.then(data => {
+			// Populate the 'chapterSelection' dropdown based on the response
+			var chapterSelection = document.getElementById('chapterSelection');
+			chapterSelection.innerHTML = ''; // Clear existing options
+
+			// Add a placeholder option
+			var placeholderOption = document.createElement('option');
+			placeholderOption.value = '';
+			placeholderOption.text = 'Glava';
+			placeholderOption.disabled = true;
+			placeholderOption.selected = true;
+			chapterSelection.appendChild(placeholderOption);
+
+			// Add options for each chapter
+			data.forEach(chapter => {
+				var option = document.createElement('option');
+				option.value = chapter.id;
+				option.text = chapter.number;
+				chapterSelection.appendChild(option);
+			});
+
+			// Enable the 'chapterSelection' dropdown
+			chapterSelection.disabled = false;
+		})
+		.catch(error => {
+			console.error('Error fetching chapters:', error);
+		});
+}
+
+async function updateCommentCreationVerses(element){
+	const verseReadingArea = document.getElementById("comment_creation_reading_area");
+	const chapterId = element.value;
+	
+	try{
+		const fetchVerses = await fetch("/public/fetchChapterVerses?chapterId=" + chapterId);
+		const caughtVerses = await fetchVerses.json();
+		
+		verseReadingArea.innerHTML = "";
+		
+		caughtVerses.forEach(verse => {
+			const verseWrapper = document.createElement("div");
+			verseWrapper.classList.add("comment-creation-verses-wrapper");
+			
+			const verseBody = document.createElement("p");
+			verseBody.textContent = verse.number + ". " + verse.text;
+			
+			verseWrapper.appendChild(verseBody);
+			verseReadingArea.appendChild(verseWrapper);
+		});
+	}
+	catch(e){
+		console.log(e.message);
+	}	
+}
+
+function checkUserInputs(){
+	
+	const messageStart = "Potrebno je:"
+	const messageSelected = "\n*Odabrati knjigu i naslov.";
+	const messageSubject = "\n*Upisati naslov komentara";
+	const messageComment = "\n*Upisati tekst komentara (više od 20 znakova).";
+	const messageSet = new Set();
+	messageSet.add(messageStart);
+	
+	var subject = document.getElementById('comment_subject');
+	var text = document.querySelector('#commentContent');
+	text.value = quill.root.innerHTML;
+	var submitCommentButton = document.getElementById("submit_button");
+	
+	var selectedBook = document.getElementById('bookSelection');
+	var selectedChapter = document.getElementById('chapterSelection');
+	
+	var toastMessageBox = document.getElementById("toast_message");
+	
+	const submitCommentButtonPosition = submitCommentButton.getBoundingClientRect();
+	toastMessageBox.style.top = (submitCommentButtonPosition.top - (2* submitCommentButtonPosition.height)) + 'px'; 
+	
+	var hasSelected = true;
+	var hasSubject = true;
+	var hasComment = true;
+	
+	if(selectedBook.value < 0 || selectedChapter.value < 0){
+		hasSelected = false;
+		messageSet.add(messageSelected);
+	}
+	else{
+		messageSet.delete(messageSelected);
+	}
+	if(subject.value === ''){
+		hasSubject = false;
+		messageSet.add(messageSubject);
+	}
+	else{
+		messageSet.delete(messageSubject);
+	}
+	if(text.value.length < 20){
+		hasComment = false;
+		messageSet.add(messageComment);
+	}
+	else{
+		messageSet.delete(messageComment);
+	}
+	
+	if( !hasSelected || !hasSubject || !hasComment )
+	{
+		submitCommentButton.disabled = true;
+		var messageBoxText = "";
+		messageSet.forEach( message => {
+			messageBoxText += message;
+		});
+		
+		toastMessageBox.innerText = messageBoxText;
+		toastMessageBox.style.display = "block";
+	}
+	else{
+		toastMessageBox.style.display = "none";
+		submitCommentButton.disabled = false;
+	}
+	
+	toastMessageBox.classList.remove('toast-message-show');
+	void toastMessageBox.offsetWidth;
+	toastMessageBox.classList.add('toast-message-show');
+	
+}
