@@ -1166,6 +1166,7 @@ input:checked ~ .slider:before {
 		background: rgba(0,0,0,0.0);
 		margin-top: 9%;
 		padding-top: 10%;
+		margin-left: -50%;
 	}
 	
 	.menu1 a{
@@ -1369,6 +1370,32 @@ input:checked ~ .slider:before {
 		background-color: white;
 		font-family: var(--font-sans);
 
+	}
+	
+	.comment-creation-main-wrapper{
+		flex-direction: column;
+	}
+	
+	.comment-creation-main-left-wing{
+		width: 100%;
+		position: static;
+	}
+	
+	.comment-creation-editor-layer{
+		margin: 2px;	
+	}
+	
+	.comment-creation-editor-title{
+		max-width: 400px;
+		padding: 0px;
+		margin: 0px;
+		margin-bottom: 35px;
+	}
+	
+	.comment-creation-editor-body{
+		min-width: 100px;
+		width: 100%;
+		max-width: 400px;
 	}
 	
 		.user-creation-form-div{
