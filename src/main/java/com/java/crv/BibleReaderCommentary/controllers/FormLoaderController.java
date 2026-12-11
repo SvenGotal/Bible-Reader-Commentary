@@ -139,7 +139,7 @@ public class FormLoaderController {
 		model.addAttribute("comment", new Commentary());
 
 		
-		return "forms/submitcomment";		
+		return "forms/brc2_comment_creation";		
 	}
 	
 	/**
