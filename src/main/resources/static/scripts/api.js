@@ -190,6 +190,7 @@ function searchVersesThatMatch(element){
 	const readingArea = document.getElementById("bible_text");
 	const optionsTitle = document.getElementById("book_and_chapter_title");
 	const chapterHolder = document.getElementById("book_chapter_holder");
+	const welcomeDisplay = document.getElementById("index_welcome_display");
 		
 	databaseQueryTimeout = setTimeout( () => {
 		
@@ -197,9 +198,10 @@ function searchVersesThatMatch(element){
 		.then( response => response.json())
 		.then( data => {
 			
-			readingArea.innerHTML = "";
+			readingArea.innerHTML = "";			
 			optionsTitle.innerHTML = "";
 			chapterHolder.innerHTML = "";
+			welcomeDisplay.innerHTML = "";
 			
 			if(data.length === 0){
 				const stringNotFoundTitleWrapper = document.createElement("div");
@@ -235,6 +237,7 @@ function searchVersesThatMatch(element){
 					verseWrapper.append(verseTitle);			
 					verseWrapper.append(verseParagraph);			
 					readingArea.append(verseWrapper);
+					readingArea.style.display = "block";
 				}
 				
 			});
